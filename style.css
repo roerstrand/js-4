@@ -43,6 +43,11 @@ html {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    cursor: default;
+}
+
+a, button, [role="button"] {
+    cursor: pointer;
 }
 
 body {
@@ -211,6 +216,8 @@ body::before {
     border-radius: var(--border-radius-lg);
     box-shadow: var(--shadow-lg);
     position: relative;
+    user-select: none;
+    cursor: pointer;
 }
 
 .game-overlay {
@@ -578,7 +585,7 @@ body::before {
 
 
 .controls-guide h4,
-.game-info h4 {
+.game-about h4 {
     margin-bottom: 1rem;
     color: #2c3e50;
     font-weight: 700;
@@ -821,13 +828,58 @@ kbd {
 }
 
 @media (max-width: 768px) {
-    .header-content h1 {
-        font-size: 2rem;
+    .game-header {
+        padding: 0.75rem 1rem;
     }
 
-    .game-main,
+    .header-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .game-subtitle {
+        display: none;
+    }
+
+    .game-stats {
+        gap: 0.75rem;
+    }
+
+    .stat-item {
+        padding: 0.5rem 0.75rem;
+    }
+
+    .stat-value {
+        font-size: 1.2rem;
+    }
+
+    .game-main {
+        gap: 1rem;
+        padding: 0.75rem;
+    }
+
     .footer-content {
         padding: 1rem;
+    }
+
+    .control-group {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.4rem;
+    }
+
+    .control-btn {
+        padding: 0.5rem 0.25rem;
+        font-size: 0.75rem;
+        flex-direction: row;
+        gap: 0.3rem;
+    }
+
+    .control-btn i {
+        font-size: 1rem;
+    }
+
+    .game-controls {
+        padding: 0.5rem;
     }
 
     .controls-grid {
@@ -840,6 +892,111 @@ kbd {
 
     .powerups-demo {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-header {
+        padding: 0.5rem 0.75rem;
+    }
+
+    .header-content h1 {
+        font-size: 1rem;
+    }
+
+    .pro-badge {
+        display: none;
+    }
+
+    .game-stats {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0.35rem;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .stat-item {
+        flex: 1;
+        padding: 0.3rem 0.25rem;
+    }
+
+    .stat-value {
+        font-size: 1rem;
+    }
+
+    .stat-label {
+        font-size: 0.6rem;
+        letter-spacing: 0;
+    }
+
+    .game-main {
+        padding: 0.5rem;
+        gap: 0.5rem;
+    }
+}
+
+.mobile-jump-btn {
+    display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .controls-guide {
+        display: none;
+    }
+
+    .game-main {
+        padding: 0;
+        gap: 0;
+    }
+
+    .game-viewport {
+        gap: 0;
+    }
+
+    #game {
+        border-radius: 0;
+    }
+
+    #gameCanvas {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+    }
+
+    .game-controls {
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .mobile-jump-btn {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        border-radius: var(--border-radius-lg);
+        padding: 1.1rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: var(--shadow-gaming);
+        transition: var(--transition-smooth);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        margin-top: 0.5rem;
+    }
+
+    .mobile-jump-btn:active {
+        transform: scale(0.97);
+        opacity: 0.9;
+    }
+
+    .mobile-jump-btn i {
+        font-size: 1.3rem;
     }
 }
 
@@ -870,8 +1027,6 @@ body.theme-space #gameCanvas {
     box-shadow: 0 0 50px rgba(76, 29, 149, 0.8);
 }
 
-/* Footer meta */
-
 /* Footer */
 .game-footer {
     background: rgba(255, 255, 255, 0.95);
@@ -882,74 +1037,9 @@ body.theme-space #gameCanvas {
 
 .footer-content {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    max-width: 1200px;
+    grid-template-columns: 1fr;
+    max-width: 800px;
     margin: 0 auto;
-}
-
-footer {
-    padding-top: 1.25rem;
-
-    .back-to-top,
-    .legal {
-        text-align: center;
-        margin: 0;
-    }
-
-    .back-to-top {
-        margin-top: 0.75rem;
-    }
-
-    .legal {
-        margin-top: 0.35rem;
-        font-size: 0.85rem;
-        color: var(--text-secondary, #666);
-    }
-
-    .back-to-top a {
-        display: inline-block;
-        padding: 0.25rem 0.5rem;
-        color: var(--primary-color);
-        text-decoration: none;
-        border-radius: 0.3rem;
-    }
-
-    .back-to-top a:hover,
-    .back-to-top a:focus {
-        text-decoration: underline;
-    }
-
-    .back-to-top a:focus-visible {
-        outline: 0.15rem solid var(--primary-color);
-        outline-offset: 0.15rem;
-    }
-
-}
-
-/* --- START: Footer cleanup (scoped, no duplicates) --- */
-
-/* Container (keep your existing .game-footer & .footer-content — these are fine) */
-.game-footer {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
-    padding: 2rem;
-    margin-top: auto;
-}
-
-.footer-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-@media (max-width: 48rem) {
-    .footer-content {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
 }
 
 /* Divider above “Back to top” / legal */
@@ -1005,3 +1095,132 @@ footer {
 }
 
 /* --- END: Footer cleanup --- */
+
+/* Portfolio hero section */
+.portfolio-hero {
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 1.75rem 2rem;
+    display: flex;
+    gap: 2.5rem;
+    align-items: flex-start;
+}
+
+.hero-identity {
+    flex-shrink: 0;
+    min-width: 200px;
+}
+
+.hero-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 0.2rem;
+}
+
+.hero-title {
+    font-size: 0.9rem;
+    color: #667eea;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.hero-links {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.hero-pitch {
+    flex: 1;
+    border-left: 3px solid rgba(102, 126, 234, 0.25);
+    padding-left: 2rem;
+}
+
+.hero-pitch p {
+    font-size: 0.9rem;
+    color: #2c3e50;
+    line-height: 1.65;
+    margin-bottom: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    .portfolio-hero {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .hero-pitch {
+        display: none;
+    }
+
+    .hero-identity {
+        min-width: unset;
+    }
+
+    .hero-name {
+        font-size: 0.95rem;
+    }
+
+    .game-sidebar {
+        display: none;
+    }
+}
+
+/* About section in footer — removed, content moved to hero */
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.tech-tag {
+    background: rgba(102, 126, 234, 0.12);
+    color: #2c3e50;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.profile-links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.profile-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.profile-link.linkedin {
+    background: #0077b5;
+    color: #fff;
+}
+
+.profile-link.github {
+    background: #24292e;
+    color: #fff;
+}

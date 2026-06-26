@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🦘 Ultimate Jumping Adventure Pro</title>
+    <title>Robin Erik Strandberg – Frontend Developer</title>
     <link rel="stylesheet" href="./style.css">
     <script src="./script.js" defer></script>
     <link
@@ -20,9 +20,9 @@
                 <h1 class="game-title">
                     <i class="fas fa-rocket"></i>
                     Ultimate Jumping Adventure
-                    <span class="pro-badge">PRO</span>
+                    <span class="pro-badge">Portfolio</span>
                 </h1>
-                <p class="game-subtitle">Physics-Based Infinite Runner with Advanced Graphics</p>
+                <p class="game-subtitle">Front-End Portfolio Project</p>
             </div>
 
             <div class="game-stats">
@@ -44,6 +44,29 @@
                 </div>
             </div>
         </header>
+
+        <section class="portfolio-hero">
+            <div class="hero-identity">
+                <p class="hero-name">Robin Erik Strandberg</p>
+                <div class="hero-links">
+                    <a href="https://www.linkedin.com/in/robinerikstrandberg/" target="_blank" rel="noopener" class="profile-link linkedin">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/roerstrand/Jumping-Game" target="_blank" rel="noopener" class="profile-link github">
+                        <i class="fab fa-github"></i> Source Code
+                    </a>
+                </div>
+            </div>
+            <div class="hero-pitch">
+                <p>Built from scratch to demonstrate front-end JavaScript skills — canvas rendering, physics simulation, real-time collision detection, and 60fps game loop architecture. No frameworks. No dependencies.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">HTML5 Canvas</span>
+                    <span class="tech-tag">Vanilla JS</span>
+                    <span class="tech-tag">CSS3</span>
+                    <span class="tech-tag">Web Audio API</span>
+                </div>
+            </div>
+        </section>
 
         <main class="game-main">
             <div class="game-viewport">
@@ -106,6 +129,10 @@
                             <span>Fullscreen</span>
                         </button>
                     </div>
+                    <button class="mobile-jump-btn" id="mobileJumpBtn">
+                        <i class="fas fa-hand-pointer"></i>
+                        <span>TAP TO JUMP</span>
+                    </button>
                 </div>
             </div>
 
@@ -218,17 +245,6 @@
                     </div>
                 </div>
 
-                <div class="game-info">
-                    <h4>Physics Engine Features</h4>
-                    <ul>
-                        <li>Realistic gravity simulation</li>
-                        <li>Dynamic obstacle generation</li>
-                        <li>Particle effects system</li>
-                        <li>Progressive difficulty scaling</li>
-                        <li>Advanced collision detection</li>
-                        <li>Performance optimization</li>
-                    </ul>
-                </div>
             </div>
 
             <div class="footer-meta-divider"></div>

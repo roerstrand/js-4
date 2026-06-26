@@ -2,9 +2,11 @@
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
-// Set canvas size
+const isTouchDevice = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+// Set canvas size — taller on mobile to fill portrait screens
 canvas.width = 800;
-canvas.height = 400;
+canvas.height = isTouchDevice() ? 600 : 400;
 
 // 🔖 Single source of truth for achievements (icon included)
 const achievements = [
@@ -120,7 +122,7 @@ const CONFIG = {
     },
     physics: {
         gravity: 0.9,
-        groundY: 320,
+        groundY: isTouchDevice() ? 480 : 320,
         terminalVelocity: 20
     },
     game: {
@@ -1415,7 +1417,7 @@ function showStartScreen() {
             <div class="overlay-content">
                 <div class="overlay-icon">🎮</div>
                 <h2>🚀 Ultimate Jumping Adventure</h2>
-                <p>Welcome to the most fun jumping game! Press SPACE or click to start!</p>
+                <p>${isTouchDevice() ? 'Tap the button below or the game screen to jump!' : 'Press SPACE or click to start!'}</p>
                 <div class="overlay-buttons">
                     <button class="btn btn-primary" onclick="startGame()">🚀 Start Game</button>
                     <button class="btn btn-secondary" onclick="showInstructions()">📖 How to Play</button>
@@ -1651,6 +1653,19 @@ function setupEventListeners() {
             startGame();
         }
     });
+
+    // Mobile jump button
+    const mobileJumpBtn = document.getElementById('mobileJumpBtn');
+    if (mobileJumpBtn) {
+        mobileJumpBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if (gameState.isRunning && !gameState.isPaused && !gameState.isGameOver) {
+                jump();
+            } else if (!gameState.isRunning || gameState.isGameOver) {
+                startGame();
+            }
+        });
+    }
 
     // Theme buttons
     document.querySelectorAll('.theme-btn').forEach(btn => {
